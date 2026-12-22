@@ -1246,3 +1246,234 @@ html:has(.menu[open]) {
     max-width: 229px;
   }
 }
+
+/* ---------- Testimonials: mobile ---------- */
+.testimonials {
+  container-type: inline-size;
+}
+
+.testimonials__inner {
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  padding-block: 56px;
+}
+
+.testimonials__label {
+  align-self: flex-start;
+}
+
+.testimonials__title {
+  margin-top: 56px;
+}
+
+.testimonials__summary {
+  max-width: 255px;
+  margin-top: var(--space-xs);
+  color: var(--color-text-soft);
+}
+
+.testimonials__count {
+  align-self: flex-end;
+  margin-top: -10px;
+  font-size: var(--fs-counter-mobile);
+  font-weight: var(--fw-semibold);
+  line-height: 44px;
+  letter-spacing: var(--ls-tight);
+}
+
+.testimonials__avatars {
+  display: none;
+}
+
+/* Горизонтальний свайп до краю екрана; видно край наступної картки */
+.testimonials__list {
+  display: flex;
+  gap: 20px;
+  margin: 48px calc(-1 * var(--container-padding)) 0;
+  padding-inline: var(--container-padding);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--container-padding);
+  scrollbar-width: none;
+}
+
+.testimonials__list:focus-visible {
+  outline-offset: -2px;
+}
+
+.testimonials__item {
+  flex: 0 0 min(324px, 100% - 19px);
+  scroll-snap-align: start;
+}
+
+.testimonials__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.testimonials__photo {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 324 / 300;
+  object-fit: cover;
+}
+
+/* Назва компанії поверх фото; фото світле внизу в обох темах */
+.testimonials__author {
+  grid-area: 1 / 1;
+  align-self: end;
+  padding: 0 var(--space-2xs) 10px 12px;
+  color: var(--color-graphite);
+  font-size: 14px;
+  line-height: 12px;
+}
+
+.testimonials__quote {
+  grid-area: 2 / 1;
+  margin: var(--space-xs) 0 0;
+}
+
+/* ---------- Testimonials: від планшета фото ліворуч, текст праворуч ---------- */
+@media (min-width: 768px) {
+  .testimonials__avatars {
+    display: block;
+    width: 320px;
+    height: auto;
+  }
+
+  .testimonials__list {
+    display: grid;
+    gap: var(--space-m);
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .testimonials__card {
+    grid-template-columns: minmax(0, 288fr) minmax(0, 267fr);
+    grid-template-rows: 1fr auto;
+    column-gap: var(--space-xs);
+  }
+
+  .testimonials__photo {
+    grid-area: 1 / 1 / 3 / 2;
+    aspect-ratio: 288 / 266;
+  }
+
+  .testimonials__quote {
+    grid-area: 1 / 2;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .testimonials__author {
+    grid-area: 2 / 2;
+    padding: var(--space-xs) 0 0;
+    color: var(--color-text);
+    font-size: var(--fs-caption);
+    line-height: 1.2;
+  }
+}
+
+/* ---------- Testimonials: планшет (макета немає), картки в одну колонку ---------- */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .testimonials__inner {
+    max-width: none;
+    padding-inline: 4vw;
+  }
+
+  .testimonials__avatars {
+    margin-top: var(--space-xs);
+  }
+
+  .testimonials__summary {
+    max-width: 400px;
+  }
+
+  .testimonials__count {
+    align-self: flex-start;
+    margin-top: var(--space-xs);
+  }
+
+  .testimonials__card {
+    max-width: 720px;
+  }
+}
+
+/* ---------- Testimonials: desktop, --u це 1px макета 1920 ---------- */
+@media (min-width: 1200px) {
+  .testimonials__inner {
+    --u: min(100cqw / 1920, 1px);
+    display: grid;
+    /* колонки макета: 64 → 1257 → 1532 → 1856 */
+    grid-template-columns: minmax(0, 1193fr) minmax(0, 275fr) minmax(0, 324fr);
+    grid-template-rows: auto auto auto auto auto;
+    align-items: start;
+    max-width: var(--container-width);
+    padding-block: calc(90 * var(--u)) calc(181 * var(--u));
+  }
+
+  .testimonials__label {
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+
+  .testimonials__title {
+    grid-area: 2 / 1 / 4 / 2;
+    justify-self: start;
+    max-width: 9.3em;
+    margin-top: calc(64 * var(--u));
+  }
+
+  .testimonials__avatars {
+    grid-area: 2 / 3;
+    justify-self: end;
+    width: calc(320 * var(--u));
+    margin-top: calc(70 * var(--u));
+  }
+
+  .testimonials__count {
+    grid-area: 3 / 2;
+    justify-self: start;
+    margin-top: calc(28 * var(--u));
+    font-size: clamp(var(--fs-counter-mobile), 2.5vw, var(--fs-counter-desktop));
+  }
+
+  .testimonials__summary {
+    grid-area: 3 / 3;
+    max-width: none;
+    margin-top: calc(30 * var(--u));
+    font-size: var(--fs-caption);
+    line-height: 1.15;
+  }
+
+  .testimonials__list {
+    grid-area: 4 / 1 / 5 / -1;
+    grid-template-columns: minmax(0, 588fr) minmax(0, 606fr) minmax(0, 598fr);
+    gap: 0;
+    margin-top: calc(124 * var(--u));
+  }
+
+  .testimonials__card {
+    column-gap: calc(16 * var(--u));
+  }
+
+  .testimonials__quote {
+    font-size: clamp(13px, 0.8333vw, var(--fs-small-desktop));
+  }
+
+  .testimonials__author {
+    font-size: clamp(13px, 0.8333vw, var(--fs-small-desktop));
+  }
+}
+
+@media (min-width: 1200px) {
+  /* картка макета: 288 фото + 16 + 267 текст */
+  .testimonials__card {
+    width: calc(571 * var(--u));
+  }
+}
