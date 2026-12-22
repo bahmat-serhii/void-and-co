@@ -226,7 +226,7 @@
           <p>We create clear, purposeful digital solutions that help brands grow and stand out.</p>
           <p>Our work combines design, strategy, and precision to deliver results that feel modern and meaningful.</p>
         </div>
-        <button class="button services__button" type="button" data-booking-open>Work With Us</button>
+        <a class="button services__button" href="#contact">Work With Us</a>
       </div>
     </section>
 
@@ -334,7 +334,36 @@
           </li>
         </ul>
       </div>
-    </section>  </main>
+    </section>
+    <section class="booking" id="contact" data-tone="inverted" aria-labelledby="contact-title">
+      <div class="booking__inner container">
+        <h2 class="booking__title title title--indented" id="contact-title">Let’s Build Something Extraordinary</h2>
+
+        <div class="booking__panel">
+          <p class="booking__subtitle">Let’s talk about your next idea.</p>
+
+          <form class="booking__form" action="https://formspree.io/f/mkjbpoba" method="post">
+            <label class="visually-hidden" for="booking-brand">Your brand name</label>
+            <input class="booking__field" id="booking-brand" name="brand" type="text" placeholder="Your brand name"
+              autocomplete="organization" data-error="Please enter your brand name." required>
+
+            <label class="visually-hidden" for="booking-email">Contact email</label>
+            <input class="booking__field" id="booking-email" name="email" type="email" placeholder="Contact email"
+              autocomplete="email" data-error="Please enter a valid email address." required>
+
+            <label class="visually-hidden" for="booking-message">What’s your point?</label>
+            <textarea class="booking__field booking__field--message" id="booking-message" name="message" rows="1"
+              placeholder="What’s your point?" data-error="Please write your message." required></textarea>
+
+            <button class="button booking__button" type="submit">Get in touch</button>
+            <p class="booking__status" role="status"></p>
+          </form>
+        </div>
+
+        <p class="booking__note">Ready when you are.</p>
+      </div>
+    </section>
+  </main>
   <footer></footer>
   <script src="js/main.js" defer></script>
 </body>

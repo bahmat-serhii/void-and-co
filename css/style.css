@@ -1477,3 +1477,181 @@ html:has(.menu[open]) {
     width: calc(571 * var(--u));
   }
 }
+
+/* ---------- Форма заявки: mobile ---------- */
+.booking {
+  container-type: inline-size;
+}
+
+.booking__inner {
+  max-width: 480px;
+  padding-block: 72px;
+}
+
+.booking__subtitle {
+  margin-top: var(--space-xs);
+}
+
+.booking__form {
+  display: grid;
+  gap: 24px;
+  margin-top: var(--space-l);
+}
+
+.booking__field {
+  display: block;
+  width: calc(100% - 28px);
+  min-height: var(--field-height);
+  margin-inline: 14px;
+  padding: 25px 0 24px;
+  border: 0;
+  border-bottom: var(--border-width) solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--fs-small-desktop);
+  line-height: 20px;
+}
+
+.booking__field::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+/* виглядає як один рядок і росте під час введення */
+.booking__field--message {
+  overflow: hidden;
+  resize: none;
+  field-sizing: content;
+}
+
+.booking__field:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--color-accent);
+  box-shadow: 0 2px 0 var(--color-accent);
+}
+
+.booking__field[aria-invalid="true"] {
+  border-bottom-width: 3px;
+  border-bottom-style: dashed;
+}
+
+.booking__button {
+  margin-top: 71px;
+}
+
+.booking__button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.booking__status {
+  text-align: center;
+  line-height: 1.3;
+}
+
+.booking__status:empty {
+  position: absolute;
+}
+
+.booking__note {
+  display: none;
+}
+
+/* ---------- Форма заявки: від планшета форма в окремому блоці ---------- */
+@media (min-width: 768px) {
+  .booking__panel {
+    padding: var(--space-l);
+    color: var(--color-panel-text);
+    background-color: var(--color-panel);
+  }
+
+  .booking__subtitle {
+    margin: 0;
+    font-size: var(--fs-lead);
+    line-height: 1.2;
+  }
+
+  .booking__form {
+    margin-top: 52px;
+  }
+
+  .booking__field {
+    width: 100%;
+    margin-inline: 0;
+    color: var(--color-panel-secondary);
+  }
+
+  .booking__button {
+    justify-self: center;
+    width: var(--button-width-desktop);
+    margin-top: 64px;
+  }
+
+  .booking__note {
+    display: block;
+  }
+}
+
+/* макета немає: одна колонка */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .booking__inner {
+    max-width: none;
+    padding-inline: 4vw;
+  }
+
+  .booking__panel {
+    max-width: 640px;
+    margin-top: var(--space-m);
+  }
+
+  .booking__note {
+    margin-top: var(--space-m);
+  }
+}
+
+/* ---------- Форма заявки: desktop, --u це 1px макета 1920 ---------- */
+@media (min-width: 1200px) {
+  .booking__inner {
+    --u: min(100cqw / 1920, 1px);
+    display: grid;
+    /* колонки макета: 64 → 955 → 1735 → 1856 */
+    grid-template-columns: minmax(0, 891fr) minmax(0, 780fr) minmax(0, 121fr);
+    grid-template-rows: 1fr auto;
+    max-width: var(--container-width);
+    padding-block: calc(162 * var(--u)) calc(160 * var(--u));
+  }
+
+  .booking__title {
+    grid-area: 1 / 1;
+    justify-self: start;
+    align-self: start;
+    max-width: 9.45em;
+    margin-top: calc(-6 * var(--u));
+  }
+
+  .booking__panel {
+    grid-area: 1 / 2 / 3 / 3;
+    min-height: calc(724 * var(--u));
+    padding: calc(104 * var(--u)) calc(140 * var(--u));
+  }
+
+  .booking__subtitle {
+    margin-right: calc(-10 * var(--u));
+  }
+
+  .booking__form {
+    margin-top: calc(52 * var(--u));
+  }
+
+  .booking__button {
+    width: max(180px, 221 * var(--u));
+    min-height: max(56px, 72 * var(--u));
+    margin-top: calc(64 * var(--u));
+  }
+
+  .booking__note {
+    grid-area: 2 / 1;
+    padding-inline-start: var(--title-indent);
+    line-height: 1.2;
+  }
+}

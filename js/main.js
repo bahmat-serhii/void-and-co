@@ -49,3 +49,69 @@ desktop.addEventListener('change', () => {
 
 // iOS Safari показує :active лише за наявності обробника дотику
 document.addEventListener('touchstart', () => {}, { passive: true });
+
+// Форма заявки
+const bookingForm = document.querySelector('.booking__form');
+const bookingStatus = bookingForm.querySelector('.booking__status');
+const bookingButton = bookingForm.querySelector('.booking__button');
+const bookingFields = [...bookingForm.querySelectorAll('.booking__field')];
+const bookingMessage = bookingForm.querySelector('.booking__field--message');
+
+// Власні повідомлення замість браузерних; без JS лишається стандартна перевірка
+bookingForm.noValidate = true;
+
+const fitMessage = () => {
+  bookingMessage.style.height = 'auto';
+  bookingMessage.style.height = `${bookingMessage.scrollHeight}px`;
+};
+
+const showStatus = (text) => {
+  bookingStatus.textContent = text;
+};
+
+const isFilled = (field) => field.value.trim() !== '' && field.validity.valid;
+
+bookingMessage.addEventListener('input', fitMessage);
+window.addEventListener('resize', fitMessage);
+
+bookingForm.addEventListener('input', (event) => {
+  event.target.removeAttribute('aria-invalid');
+  showStatus('');
+});
+
+bookingForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const invalid = bookingFields.filter((field) => !isFilled(field));
+  bookingFields.forEach((field) => field.setAttribute('aria-invalid', String(invalid.includes(field))));
+  if (invalid.length) {
+    showStatus(invalid.map((field) => field.dataset.error).join(' '));
+    invalid[0].focus();
+    return;
+  }
+
+  const action = bookingForm.getAttribute('action');
+  // Поки ID Formspree не заданий, нічого не надсилаємо й не повідомляємо про успіх
+  if (action.includes('МІЙ_ID')) {
+    showStatus('The form is not connected yet, so your message was not sent.');
+    return;
+  }
+
+  bookingButton.disabled = true;
+  showStatus('Sending…');
+  try {
+    const response = await fetch(action, {
+      method: 'POST',
+      body: new FormData(bookingForm),
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) throw new Error(response.status);
+    bookingForm.reset();
+    fitMessage();
+    showStatus('Thank you! Your message has been sent.');
+  } catch {
+    showStatus('Something went wrong and your message was not sent. Please try again.');
+  } finally {
+    bookingButton.disabled = false;
+  }
+});
