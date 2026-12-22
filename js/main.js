@@ -25,7 +25,9 @@ themeToggles.forEach((toggle) => {
 const menu = document.querySelector('.menu');
 const desktop = window.matchMedia('(min-width: 1200px)');
 
-document.querySelector('[data-menu-open]').addEventListener('click', () => menu.showModal());
+document.querySelectorAll('[data-menu-open]').forEach((button) => {
+  button.addEventListener('click', () => menu.showModal());
+});
 document.querySelector('[data-menu-close]').addEventListener('click', () => menu.close());
 // Меню закривається із затримкою, щоб на телефоні було видно крапку біля натиснутого пункту
 let closeTimer;
@@ -115,3 +117,6 @@ bookingForm.addEventListener('submit', async (event) => {
     bookingButton.disabled = false;
   }
 });
+
+// Рік у копірайті
+document.querySelector('[data-year]').textContent = new Date().getFullYear();

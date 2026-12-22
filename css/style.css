@@ -292,7 +292,8 @@ html:has(.menu[open]) {
 }
 
 .menu__link,
-.site-header__link {
+.site-header__link,
+.footer__link {
   position: relative;
   display: block;
   width: fit-content;
@@ -300,7 +301,8 @@ html:has(.menu[open]) {
 
 /* ---------- Синя крапка праворуч від назви (не займає місця) ---------- */
 .menu__link::after,
-.site-header__link::after {
+.site-header__link::after,
+.footer__link::after {
   content: "";
   display: none;
   position: absolute;
@@ -316,7 +318,8 @@ html:has(.menu[open]) {
   margin-left: var(--dot-gap-menu);
 }
 
-.site-header__link::after {
+.site-header__link::after,
+.footer__link::after {
   top: 9px;
   margin-left: var(--dot-gap);
 }
@@ -325,14 +328,17 @@ html:has(.menu[open]) {
 .menu__link:active::after,
 .menu__link--pressed::after,
 .site-header__link:focus-visible::after,
-.site-header__link:active::after {
+.footer__link:focus-visible::after,
+.site-header__link:active::after,
+.footer__link:active::after {
   display: block;
 }
 
 /* Лише для пристроїв із курсором, щоб крапка не "залипала" після дотику */
 @media (hover: hover) {
   .menu__link:hover::after,
-  .site-header__link:hover::after {
+  .site-header__link:hover::after,
+  .footer__link:hover::after {
     display: block;
   }
 
@@ -1653,5 +1659,129 @@ html:has(.menu[open]) {
     grid-area: 2 / 1;
     padding-inline-start: var(--title-indent);
     line-height: 1.2;
+  }
+}
+
+/* ---------- Footer: mobile ---------- */
+.footer {
+  container-type: inline-size;
+}
+
+.footer__inner {
+  padding-block: 72px 27px;
+}
+
+.footer__slogan {
+  max-width: 8.1em;
+  margin-inline: auto;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  text-align: center;
+}
+
+.footer__contacts,
+.footer__nav {
+  display: none;
+}
+
+.footer__wordmark {
+  display: block;
+  margin-top: 47px;
+}
+
+.footer__wordmark-img {
+  width: 100%;
+  height: auto;
+}
+
+.footer__bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 92px;
+}
+
+.footer__burger {
+  width: 32px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.footer__copyright {
+  margin-top: 105px;
+  color: var(--color-gray-500);
+  font-size: var(--fs-copyright);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.footer__link {
+  position: relative;
+  display: block;
+  width: fit-content;
+}
+
+/* ---------- Footer: desktop, --u це 1px макета 1920 ---------- */
+@media (min-width: 1200px) {
+  .footer__inner {
+    --u: min(100cqw / 1920, 1px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: calc(126 * var(--u)) auto auto;
+    align-items: start;
+    padding-block: calc(88 * var(--u)) calc(71 * var(--u));
+  }
+
+  .footer__slogan {
+    grid-area: 1 / 1;
+    max-width: 7.95em;
+    margin: 0;
+    line-height: normal;
+    text-align: start;
+  }
+
+  .footer__contacts {
+    grid-area: 1 / 2;
+    display: grid;
+    justify-items: end;
+    gap: 4px;
+    margin-top: calc(6 * var(--u));
+    line-height: normal;
+  }
+
+  .footer__wordmark {
+    grid-area: 2 / 1 / 3 / 3;
+    width: calc(1145 * var(--u));
+    margin: 0 0 0 calc(317 * var(--u));
+  }
+
+  .footer__bar {
+    display: none;
+  }
+
+  .footer__nav {
+    grid-area: 3 / 1 / 4 / 3;
+    display: block;
+    margin: calc(67 * var(--u)) 0 0 calc(315 * var(--u));
+  }
+
+  .footer__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: auto auto;
+    grid-template-columns: calc(273 * var(--u)) calc(302 * var(--u)) max-content;
+    justify-content: start;
+    gap: 4px 0;
+    line-height: normal;
+  }
+
+  .footer__copyright {
+    grid-area: 3 / 2;
+    justify-self: end;
+    margin-top: calc(114 * var(--u));
+    text-align: end;
   }
 }

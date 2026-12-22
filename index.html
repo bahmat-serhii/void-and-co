@@ -52,8 +52,8 @@
           </button>
         </div>
         <ul class="site-header__contacts">
-          <li><a class="site-header__contact">voidco@gmail.com</a></li>
-          <li><a class="site-header__contact">+38 096 825 43 15</a></li>
+          <li><a class="site-header__contact" href="mailto:voidco@gmail.com">voidco@gmail.com</a></li>
+          <li><a class="site-header__contact" href="tel:+380968254315">+38 096 825 43 15</a></li>
           <li><a class="site-header__contact">Instagram</a></li>
           <li><a class="site-header__contact">LinkedIn</a></li>
         </ul>
@@ -94,8 +94,8 @@
         </ul>
       </nav>
       <ul class="menu__list menu__list--contacts">
-        <li><a class="menu__contact">voidco@gmail.com</a></li>
-        <li><a class="menu__contact">+38 096 825 43 15</a></li>
+        <li><a class="menu__contact" href="mailto:voidco@gmail.com">voidco@gmail.com</a></li>
+        <li><a class="menu__contact" href="tel:+380968254315">+38 096 825 43 15</a></li>
         <li><a class="menu__contact">Instagram</a></li>
         <li><a class="menu__contact">LinkedIn</a></li>
       </ul>
@@ -364,7 +364,46 @@
       </div>
     </section>
   </main>
-  <footer></footer>
+  <footer class="footer" data-theme="dark">
+    <div class="footer__inner container">
+      <p class="footer__slogan">Modern design. Strategic thinking. Real results.</p>
+
+      <ul class="footer__contacts">
+        <li><a class="footer__contact" href="mailto:voidco@gmail.com">voidco@gmail.com</a></li>
+        <li><a class="footer__contact" href="tel:+380968254315">+38 096 825 43 15</a></li>
+        <li><a class="footer__contact">Instagram</a></li>
+        <li><a class="footer__contact">LinkedIn</a></li>
+      </ul>
+
+      <picture class="footer__wordmark">
+        <source media="(min-width: 768px)" srcset="assets/icons/footer-wordmark-desktop.svg" width="1145" height="204">
+        <img class="footer__wordmark-img" src="assets/icons/footer-wordmark-mobile.svg" width="343" height="61" alt="VOID&amp;CO" loading="lazy">
+      </picture>
+
+      <div class="footer__bar">
+        <a class="logo" href="#home" aria-label="VOID&amp;CO, home">
+          <img class="logo__img" src="assets/icons/logo-dark.svg" width="101" height="59" alt="">
+        </a>
+        <button class="footer__burger" type="button" aria-label="Open menu" aria-haspopup="dialog"
+          aria-controls="menu" data-menu-open>
+          <img src="assets/icons/menu-dark.svg" width="32" height="18" alt="">
+        </button>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer">
+        <ul class="footer__list">
+            <li><a class="footer__link" href="#home">Home</a></li>
+            <li><a class="footer__link" href="#about">About</a></li>
+            <li><a class="footer__link" href="#services">Services</a></li>
+            <li><a class="footer__link" href="#portfolio">Portfolio</a></li>
+            <li><a class="footer__link" href="#process">Process</a></li>
+            <li><a class="footer__link" href="#testimonials">Testimonials</a></li>
+        </ul>
+      </nav>
+
+      <p class="footer__copyright">© <span data-year>2026</span> Creative Agency. All rights reserved.</p>
+    </div>
+  </footer>
   <script src="js/main.js" defer></script>
 </body>
 
