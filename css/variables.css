@@ -1,6 +1,6 @@
 /*
  * Значення з Figma (кадри 1920px та 375px). Повний опис: docs/design.md.
- * Суфікси -mobile / -desktop: точка перемикання ще не затверджена.
+ * Два макети: -mobile (375px) та -desktop (1920px).
  */
 :root {
   /* Палітра */
@@ -16,6 +16,7 @@
   --color-gray-50: #f8f8f8;
   --color-glass: rgb(214 214 214 / 50%);
   --color-accent: #1d2ae5;
+  --color-accent-hover: #1721b8;
   --gradient-logo: linear-gradient(to bottom, var(--color-white), var(--color-gray-800));
 
   /* Шрифт */
@@ -93,7 +94,7 @@
 
 /*
  * Теми. data-theme задає тему, data-tone="inverted" перевертає окрему секцію.
- * Темна за замовчуванням тимчасово, до підтвердження.
+ * Темна тема за замовчуванням.
  */
 :root,
 [data-theme="dark"],
