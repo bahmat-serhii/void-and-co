@@ -4,7 +4,8 @@
 
 - Макет: https://www.figma.com/design/LWlXPJV0U3wMz31WZQRyn9/?node-id=272-3038
 - Стек: HTML, CSS, JavaScript без фреймворків і без збірки.
-- Статус: підготовка. Секції ще не зверстані.
+- Статус: спільні стилі та теми готові. Секції ще не зверстані.
+- Тема: атрибут `data-theme="dark|light"` на `<html>`, перемикає кнопка з `data-theme-toggle`.
 
 ## Запуск
 

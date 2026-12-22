@@ -1,20 +1,157 @@
-/* Базові стилі. Стилі секцій додаються по черзі після погодження плану. */
+/* ---------- База ---------- */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   font-family: var(--font-base);
-  font-size: var(--fs-body-mobile);
-  color: var(--color-text);
-  background-color: var(--color-bg);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Теми ---------- */
+/* Кожен блок із власною темою або тоном сам фарбує фон і текст. */
+body,
+[data-theme],
+[data-tone] {
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* ---------- Контейнер ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+/* ---------- Типографіка ---------- */
+/* Мітка секції з підкресленням: "About us", "What we do" */
+.label {
+  display: inline-block;
+  padding-inline-end: 4px;
+  border-bottom: var(--border-width) solid currentColor;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
+  line-height: 1.2;
+}
+
+.title {
+  font-size: var(--fs-title);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-title);
+}
+
+/* Відступ заголовка секції від поля (desktop) */
+.title--indented {
+  margin-inline-start: var(--title-indent);
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+}
+
+.caption {
+  font-size: var(--fs-caption);
+  line-height: 1.1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Кнопка ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--button-height);
+  padding: 0 var(--space-s);
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-button);
+  color: var(--color-white);
+  background-color: var(--color-accent);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background-color: var(--color-accent-hover);
+}
+
+@media (min-width: 1200px) {
+  .button {
+    width: var(--button-width-desktop);
+  }
 }

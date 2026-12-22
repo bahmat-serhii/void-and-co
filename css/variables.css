@@ -105,6 +105,10 @@
   --color-text-muted: var(--color-gray-650);
   --color-surface: var(--color-black);
   --color-border: var(--color-glass);
+  /* Панель форми: тон, протилежний секції */
+  --color-panel: var(--color-gray-50);
+  --color-panel-text: var(--color-graphite);
+  --color-panel-secondary: var(--color-gray-700);
 }
 
 [data-theme="light"],
@@ -115,4 +119,42 @@
   --color-text-muted: var(--color-gray-700);
   --color-surface: var(--color-gray-50);
   --color-border: var(--color-glass);
+  --color-panel: var(--color-black);
+  --color-panel-text: var(--color-white);
+  --color-panel-secondary: var(--color-white);
+}
+
+/*
+ * Адаптивні значення. Стилі використовують лише ці змінні.
+ * До 1199px: mobile-макет. Від 1200px: desktop, що плавно росте
+ * до точних значень на 1920px і не стає меншим за читабельний мінімум.
+ */
+:root {
+  --container-padding: var(--container-padding-mobile);
+  --title-indent: 0px;
+
+  --fs-title: var(--fs-title-mobile);
+  --lh-title: var(--lh-title-mobile);
+  --fs-lead: var(--fs-lead-mobile);
+  --lh-lead: 1;
+  --fs-label: var(--fs-label-mobile);
+  --fs-body: var(--fs-body-mobile);
+  --lh-body: 1;
+  --fs-caption: var(--fs-caption-mobile);
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --container-padding: clamp(40px, 3.3333vw, var(--container-padding-desktop));
+    --title-indent: min(5.1563vw, var(--title-indent-desktop));
+
+    --fs-title: clamp(var(--fs-title-mobile), 3.3333vw, var(--fs-title-desktop));
+    --lh-title: clamp(37px, 3.0729vw, var(--lh-title-desktop));
+    --fs-lead: clamp(24px, 1.9792vw, var(--fs-lead-desktop));
+    --lh-lead: 1.2;
+    --fs-label: clamp(var(--fs-label-mobile), 1.25vw, var(--fs-subtitle-desktop));
+    --fs-body: clamp(var(--fs-body-mobile), 0.9375vw, var(--fs-body-desktop));
+    --lh-body: 1.2;
+    --fs-caption: var(--fs-small-desktop);
+  }
 }
