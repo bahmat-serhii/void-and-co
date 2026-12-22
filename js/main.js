@@ -14,7 +14,11 @@ setTheme(root.dataset.theme);
 themeToggles.forEach((toggle) => {
   toggle.addEventListener('click', () => {
     const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    setTheme(theme);
+    // Плавний перехід між темами, якщо браузер це вміє
+    const smooth = document.startViewTransition
+      && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    if (smooth) document.startViewTransition(() => setTheme(theme));
+    else setTheme(theme);
     try {
       localStorage.setItem('theme', theme);
     } catch {}

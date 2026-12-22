@@ -96,6 +96,13 @@
   --border-width: 1px;
   --dot-gap: 5px;
   --dot-gap-menu: 29px;
+
+  /* Анімації (у макеті їх немає) */
+  --motion-fast: 0.2s;
+  --motion-base: 0.35s;
+  --motion-slow: 0.8s;
+  --motion-shift: 24px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /*

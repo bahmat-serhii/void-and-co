@@ -1,0 +1,92 @@
+/*
+ * Анімації. Усе, що рухається, працює лише без «зменшення руху» в системі.
+ * Класи reveal додає js/animations.js, тож без JavaScript контент видно одразу.
+ */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- Поява під час прокрутки ---------- */
+  .reveal {
+    opacity: 0;
+  }
+
+  .reveal--visible {
+    animation: reveal-in var(--motion-slow) var(--ease-out) var(--reveal-delay, 0ms) backwards;
+  }
+
+  .reveal--visible.reveal--zoom {
+    animation-name: zoom-in;
+  }
+
+  /* ---------- Мобільне меню ---------- */
+  .menu {
+    opacity: 0;
+    transition: opacity var(--motion-base), display var(--motion-base) allow-discrete,
+      overlay var(--motion-base) allow-discrete;
+  }
+
+  .menu[open] {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .menu[open] {
+      opacity: 0;
+    }
+  }
+
+  .menu[open] :is(.menu__item, .menu__list--contacts) {
+    animation: reveal-in var(--motion-base) var(--ease-out) backwards;
+  }
+
+  .menu[open] .menu__item:nth-child(2) { animation-delay: 40ms; }
+  .menu[open] .menu__item:nth-child(3) { animation-delay: 80ms; }
+  .menu[open] .menu__item:nth-child(4) { animation-delay: 120ms; }
+  .menu[open] .menu__item:nth-child(5) { animation-delay: 160ms; }
+  .menu[open] .menu__item:nth-child(6) { animation-delay: 200ms; }
+  .menu[open] .menu__list--contacts { animation-delay: 240ms; }
+
+  /* ---------- Крапка в меню та кнопки ---------- */
+  :is(.menu__link, .site-header__link, .footer__link)::after {
+    animation: dot-in var(--motion-fast) var(--ease-out);
+  }
+
+  .button {
+    transition: background-color var(--motion-fast), scale var(--motion-fast);
+  }
+
+  .button:active {
+    scale: 0.97;
+  }
+
+  /* ---------- Зміна теми ---------- */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--motion-base);
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-shift);
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes dot-in {
+  from {
+    scale: 0;
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+  }
+}
