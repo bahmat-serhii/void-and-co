@@ -1,0 +1,117 @@
+/*
+ * Значення з Figma (кадри 1920px та 375px). Повний опис: docs/design.md.
+ * Суфікси -mobile / -desktop: точка перемикання ще не затверджена.
+ */
+:root {
+  /* Палітра */
+  --color-white: #ffffff;
+  --color-black: #050505;
+  --color-graphite: #181818;
+  --color-gray-800: #353535;
+  --color-gray-700: #414141;
+  --color-gray-650: #444444;
+  --color-gray-500: #6d6d6d;
+  --color-gray-400: #9f9f9f;
+  --color-gray-200: #d6d6d6;
+  --color-gray-50: #f8f8f8;
+  --color-glass: rgb(214 214 214 / 50%);
+  --color-accent: #1d2ae5;
+  --gradient-logo: linear-gradient(to bottom, var(--color-white), var(--color-gray-800));
+
+  /* Шрифт */
+  --font-base: "Urbanist", sans-serif;
+  --fw-extralight: 200;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-extrabold: 800;
+
+  /* Розміри тексту, desktop (1920) */
+  --fs-display-desktop: 345.65px;
+  --fs-footer-logo-desktop: 277.22px;
+  --fs-poster-desktop: 97px;
+  --fs-title-desktop: 64px;
+  --fs-counter-desktop: 48px;
+  --fs-lead-desktop: 38px;
+  --fs-subtitle-desktop: 24px;
+  --fs-body-desktop: 18px;
+  --fs-small-desktop: 16px;
+
+  /* Розміри тексту, mobile (375) */
+  --fs-footer-logo-mobile: 82.96px;
+  --fs-poster-mobile: 56.6px;
+  --fs-title-mobile: 40px;
+  --fs-counter-mobile: 40px;
+  --fs-menu-mobile: 24px;
+  --fs-lead-mobile: 20px;
+  --fs-label-mobile: 18px;
+  --fs-body-mobile: 16px;
+  --fs-caption-mobile: 13px;
+
+  /* Спільні розміри */
+  --fs-button: 18px;
+  --fs-copyright: 14px;
+
+  /* Міжрядковий інтервал */
+  --lh-title-desktop: 59px;
+  --lh-title-mobile: 35px;
+  --lh-hero-desktop: 57px;
+  --lh-about-desktop: 70px;
+  --lh-poster-desktop: 90px;
+  --lh-poster-mobile: 52.5px;
+
+  /* Міжлітерний інтервал */
+  --ls-logo: -0.07em;
+  --ls-button: -0.06em;
+  --ls-tight: -0.02em;
+
+  /* Відступи */
+  --space-2xs: 8px;
+  --space-xs: 16px;
+  --space-s: 23px;
+  --space-m: 56px;
+  --space-l: 64px;
+  --space-xl: 90px;
+  --space-2xl: 155px;
+
+  --container-width: 1920px;
+  --container-padding-desktop: var(--space-l);
+  --container-padding-mobile: var(--space-xs);
+  --title-indent-desktop: 99px;
+
+  /* Компоненти */
+  --button-height: 72px;
+  --button-width-desktop: 221px;
+  --radius-pill: 1000px;
+  --card-width: 295px;
+  --card-height: 350px;
+  --field-height: 70px;
+  --toggle-width: 72px;
+  --toggle-height: 32px;
+  --border-width: 1px;
+}
+
+/*
+ * Теми. data-theme задає тему, data-tone="inverted" перевертає окрему секцію.
+ * Темна за замовчуванням тимчасово, до підтвердження.
+ */
+:root,
+[data-theme="dark"],
+[data-theme="light"] [data-tone="inverted"] {
+  --color-bg: var(--color-black);
+  --color-text: var(--color-white);
+  --color-text-secondary: var(--color-gray-400);
+  --color-text-muted: var(--color-gray-650);
+  --color-surface: var(--color-black);
+  --color-border: var(--color-glass);
+}
+
+[data-theme="light"],
+[data-theme="dark"] [data-tone="inverted"] {
+  --color-bg: var(--color-white);
+  --color-text: var(--color-graphite);
+  --color-text-secondary: var(--color-gray-700);
+  --color-text-muted: var(--color-gray-700);
+  --color-surface: var(--color-gray-50);
+  --color-border: var(--color-glass);
+}

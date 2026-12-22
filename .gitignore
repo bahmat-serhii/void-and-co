@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Редактори
+.vscode/
+.idea/
+*.swp
+
+# Залежності та збірка
+node_modules/
+dist/
+
+# Логи, секрети, тимчасові файли
+*.log
+.env
+.env.*
+*.tmp
+
+# Локальні налаштування Claude Code
+.claude/settings.local.json
