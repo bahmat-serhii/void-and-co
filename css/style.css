@@ -1123,3 +1123,126 @@ html:has(.menu[open]) {
     margin-top: calc(97 * var(--u));
   }
 }
+
+/* ---------- Process: mobile ---------- */
+.process {
+  container-type: inline-size;
+}
+
+.process__inner {
+  max-width: 480px;
+  padding-block: 56px;
+}
+
+.process__title {
+  margin-top: 56px;
+}
+
+.process__list {
+  display: grid;
+  gap: var(--space-m);
+  margin-top: 48px;
+}
+
+.process__name {
+  font-size: var(--fs-lead-mobile);
+  font-weight: var(--fw-regular);
+  line-height: 1;
+}
+
+.process__text {
+  max-width: 282px;
+  margin-top: 24px;
+}
+
+/* Декоративний блідий напис */
+.process__mark {
+  margin-top: 48px;
+  color: var(--color-border);
+  font-size: var(--fs-mark);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.2;
+  letter-spacing: var(--ls-logo);
+  text-align: end;
+}
+
+/* ---------- Process: планшет (макета немає), дві колонки 01–02 та 03–04 ---------- */
+@media (min-width: 768px) {
+  .process__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .process__inner {
+    max-width: none;
+    padding-inline: 4vw;
+  }
+}
+
+/* ---------- Process: desktop, --u це 1px макета 1920 ---------- */
+@media (min-width: 1200px) {
+  .process__inner {
+    --u: min(100cqw / 1920, 1px);
+    display: grid;
+    grid-template-columns: minmax(0, 588fr) minmax(0, 1204fr);
+    align-items: start;
+    max-width: var(--container-width);
+    padding-block: calc(90 * var(--u));
+  }
+
+  .process__label {
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+
+  .process__title {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-self: start;
+    max-width: 8.3em;
+    margin-top: calc(64 * var(--u));
+  }
+
+  .process__list {
+    grid-area: 3 / 2;
+    grid-template-columns: minmax(0, 605fr) minmax(0, 599fr);
+    gap: calc(88 * var(--u)) 0;
+    margin-top: calc(124 * var(--u));
+  }
+
+  .process__name {
+    font-size: var(--fs-label);
+    line-height: 1.2;
+  }
+
+  .process__text {
+    max-width: 13.5em;
+    margin-top: calc(40 * var(--u));
+    font-size: var(--fs-caption);
+    line-height: 1.2;
+  }
+
+  .process__mark {
+    grid-area: 3 / 1;
+    align-self: end;
+    margin: 0;
+    text-align: start;
+  }
+}
+
+/* переноси рядків як у мобільному макеті */
+@media (max-width: 767.98px) {
+  .process__step .process__text {
+    max-width: 250px;
+  }
+
+  .process__step:nth-child(3) .process__text {
+    max-width: 282px;
+  }
+
+  .process__step:nth-child(4) .process__text {
+    max-width: 229px;
+  }
+}
