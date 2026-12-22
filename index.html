@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,18 +10,155 @@
     try {
       const theme = localStorage.getItem('theme');
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-    } catch {}
+    } catch { }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@200;400;500;600;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@200;400;500;600;800&amp;display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-  <header></header>
-  <main></main>
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="logo" href="#home" aria-label="VOID&amp;CO, home">
+        <img class="logo__img themed themed--dark" src="assets/icons/logo-dark.svg" width="101" height="59" alt="">
+        <img class="logo__img themed themed--light" src="assets/icons/logo-light.svg" width="101" height="59" alt="">
+      </a>
+
+      <nav class="site-header__nav" aria-label="Main">
+        <ul class="site-header__list">
+          <li class="site-header__item"><a class="site-header__link" href="#home">Home</a></li>
+          <li class="site-header__item"><a class="site-header__link" href="#about">About</a></li>
+          <li class="site-header__item"><a class="site-header__link" href="#services">Services</a></li>
+          <li class="site-header__item"><a class="site-header__link" href="#portfolio">Portfolio</a></li>
+          <li class="site-header__item"><a class="site-header__link" href="#process">Process</a></li>
+          <li class="site-header__item"><a class="site-header__link" href="#testimonials">Testimonials</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__aside">
+        <div class="theme-switch">
+          <span class="theme-switch__label themed themed--dark" aria-hidden="true">Dark</span>
+          <span class="theme-switch__label themed themed--light" aria-hidden="true">Light</span>
+          <button class="theme-switch__button" type="button" data-theme-toggle aria-pressed="false"
+            aria-label="Light theme">
+            <img class="theme-switch__icon themed themed--dark" src="assets/icons/moon-dark.svg" width="24" height="24"
+              alt="">
+            <img class="theme-switch__icon theme-switch__icon--sun themed themed--light"
+              src="assets/icons/sun-light.svg" width="24" height="24" alt="">
+          </button>
+        </div>
+        <ul class="site-header__contacts">
+          <li><a class="site-header__contact">voidco@gmail.com</a></li>
+          <li><a class="site-header__contact">+38 096 825 43 15</a></li>
+          <li><a class="site-header__contact">Instagram</a></li>
+          <li><a class="site-header__contact">LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <button class="site-header__burger" type="button" aria-label="Open menu" aria-haspopup="dialog"
+        aria-controls="menu" data-menu-open>
+        <img class="site-header__burger-icon themed themed--dark" src="assets/icons/menu-dark.svg" width="32"
+          height="18" alt="">
+        <img class="site-header__burger-icon themed themed--light" src="assets/icons/menu-light.svg" width="32"
+          height="18" alt="">
+      </button>
+    </div>
+  </header>
+
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <div class="menu__inner">
+      <div class="menu__top">
+        <a class="logo" href="#home" aria-label="VOID&amp;CO, home">
+          <img class="logo__img themed themed--dark" src="assets/icons/logo-dark.svg" width="101" height="59" alt="">
+          <img class="logo__img themed themed--light" src="assets/icons/logo-light.svg" width="101" height="59" alt="">
+        </a>
+        <button class="menu__close" type="button" aria-label="Close menu" data-menu-close autofocus>
+          <img class="menu__close-icon themed themed--dark" src="assets/icons/close-dark.svg" width="32" height="32"
+            alt="">
+          <img class="menu__close-icon themed themed--light" src="assets/icons/close-light.svg" width="32" height="32"
+            alt="">
+        </button>
+      </div>
+      <nav aria-label="Mobile">
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link" href="#home">Home</a></li>
+          <li class="menu__item"><a class="menu__link" href="#about">About</a></li>
+          <li class="menu__item"><a class="menu__link" href="#services">Services</a></li>
+          <li class="menu__item"><a class="menu__link" href="#portfolio">Portfolio</a></li>
+          <li class="menu__item"><a class="menu__link" href="#process">Process</a></li>
+          <li class="menu__item"><a class="menu__link" href="#testimonials">Testimonials</a></li>
+        </ul>
+      </nav>
+      <ul class="menu__list menu__list--contacts">
+        <li><a class="menu__contact">voidco@gmail.com</a></li>
+        <li><a class="menu__contact">+38 096 825 43 15</a></li>
+        <li><a class="menu__contact">Instagram</a></li>
+        <li><a class="menu__contact">LinkedIn</a></li>
+      </ul>
+      <div class="menu__theme">
+        <div class="theme-switch">
+          <span class="theme-switch__label themed themed--dark" aria-hidden="true">Dark</span>
+          <span class="theme-switch__label themed themed--light" aria-hidden="true">Light</span>
+          <button class="theme-switch__button" type="button" data-theme-toggle aria-pressed="false"
+            aria-label="Light theme">
+            <img class="theme-switch__icon themed themed--dark" src="assets/icons/moon-dark.svg" width="24" height="24"
+              alt="">
+            <img class="theme-switch__icon theme-switch__icon--sun themed themed--light"
+              src="assets/icons/sun-light.svg" width="24" height="24" alt="">
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__inner container">
+        <div class="hero__intro">
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__word hero__word--first">We build</span>
+            <span class="hero__word hero__word--second">modern</span>
+            <span class="hero__word hero__word--third">digital</span>
+            <span class="hero__word hero__word--last">Experiences</span>
+          </h1>
+          <button class="button hero__button" type="button">Explore Now</button>
+        </div>
+
+        <div class="hero__collage">
+          <img class="hero__card hero__card--couple" src="assets/images/hero-couple.jpg" width="598" height="744"
+            alt="Couple wearing a VOID&amp;CO T-shirt and beanie">
+          <div class="hero__card hero__card--poster poster">
+            <p class="poster__frame">
+              <span class="poster__text"><span>Make</span> <span>your</span> <span>choice</span> <span>now</span></span>
+            </p>
+          </div>
+          <img class="hero__card hero__card--bag themed themed--dark" src="assets/images/hero-bag-dark.jpg" width="590"
+            height="736" alt="White VOID&amp;CO shopping bag" loading="lazy">
+          <img class="hero__card hero__card--bag themed themed--light" src="assets/images/hero-bag-light.jpg"
+            width="590" height="736" alt="White VOID&amp;CO shopping bag" loading="lazy">
+          <img class="hero__card hero__card--hoodie themed themed--dark" src="assets/images/hero-hoodie-dark.jpg"
+            width="590" height="736" alt="Black hoodie covered in VOID&amp;CO lettering" loading="lazy">
+          <img class="hero__card hero__card--hoodie themed themed--light" src="assets/images/hero-hoodie-light.jpg"
+            width="590" height="736" alt="Black hoodie covered in VOID&amp;CO lettering" loading="lazy">
+        </div>
+
+        <ul class="hero__services">
+          <li>Branding</li>
+          <li>Web Design</li>
+          <li>UI/UX</li>
+          <li>Marketing</li>
+          <li>SMM</li>
+        </ul>
+
+        <p class="hero__brand" aria-hidden="true">VOID&amp;CO</p>
+      </div>
+    </section>  </main>
   <footer></footer>
   <script src="js/main.js" defer></script>
 </body>
+
 </html>

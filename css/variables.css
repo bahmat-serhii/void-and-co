@@ -16,7 +16,7 @@
   --color-gray-50: #f8f8f8;
   --color-glass: rgb(214 214 214 / 50%);
   --color-accent: #1d2ae5;
-  --color-accent-hover: #1721b8;
+  --color-accent-hover: #10178a;
   --gradient-logo: linear-gradient(to bottom, var(--color-white), var(--color-gray-800));
 
   /* Шрифт */
@@ -86,10 +86,16 @@
   --radius-pill: 1000px;
   --card-width: 295px;
   --card-height: 350px;
+  --fs-card: 24px;
+  --lh-card: 25px;
+  --fs-mark: 24.37px;
   --field-height: 70px;
   --toggle-width: 72px;
   --toggle-height: 32px;
+  --shadow-toggle: inset 0 4px 60px rgb(255 255 255 / 18%);
   --border-width: 1px;
+  --dot-gap: 5px;
+  --dot-gap-menu: 29px;
 }
 
 /*
@@ -101,12 +107,15 @@
 [data-theme="light"] [data-tone="inverted"] {
   --color-bg: var(--color-black);
   --color-text: var(--color-white);
+  --color-text-soft: var(--color-white);
   --color-text-secondary: var(--color-gray-400);
   --color-text-muted: var(--color-gray-650);
   --color-surface: var(--color-black);
   --color-border: var(--color-glass);
   /* Панель форми: тон, протилежний секції */
   --color-panel: var(--color-gray-50);
+  --color-contrast: var(--color-white);
+  --color-toggle: rgb(255 255 255 / 10%);
   --color-panel-text: var(--color-graphite);
   --color-panel-secondary: var(--color-gray-700);
 }
@@ -115,11 +124,14 @@
 [data-theme="dark"] [data-tone="inverted"] {
   --color-bg: var(--color-white);
   --color-text: var(--color-graphite);
+  --color-text-soft: var(--color-gray-700);
   --color-text-secondary: var(--color-gray-700);
   --color-text-muted: var(--color-gray-700);
   --color-surface: var(--color-gray-50);
   --color-border: var(--color-glass);
   --color-panel: var(--color-black);
+  --color-contrast: var(--color-black);
+  --color-toggle: var(--color-glass);
   --color-panel-text: var(--color-white);
   --color-panel-secondary: var(--color-white);
 }
