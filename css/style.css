@@ -1035,3 +1035,91 @@ html:has(.menu[open]) {
     white-space: nowrap;
   }
 }
+
+/* ---------- Portfolio: mobile ---------- */
+.portfolio {
+  container-type: inline-size;
+}
+
+.portfolio__inner {
+  max-width: 480px;
+  padding-block: 56px;
+}
+
+.portfolio__title {
+  margin-top: 56px;
+}
+
+.portfolio__list {
+  display: grid;
+  gap: var(--space-xs);
+  margin-top: 48px;
+}
+
+.portfolio__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
+.portfolio__lead {
+  margin-top: 48px;
+}
+
+/* ---------- Portfolio: планшет (макета немає) ---------- */
+@media (min-width: 768px) {
+  .portfolio__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .portfolio__inner {
+    max-width: none;
+    padding-inline: 4vw;
+  }
+
+  .portfolio__lead {
+    max-width: 480px;
+  }
+}
+
+/* ---------- Portfolio: desktop, --u це 1px макета 1920 ---------- */
+@media (min-width: 1200px) {
+  .portfolio__inner {
+    --u: min(100cqw / 1920, 1px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    max-width: var(--container-width);
+    padding-block: calc(155 * var(--u)) calc(92 * var(--u));
+  }
+
+  .portfolio__label {
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+
+  .portfolio__title {
+    grid-area: 2 / 1;
+    justify-self: start;
+    max-width: 7.6em;
+    margin-top: calc(64 * var(--u));
+  }
+
+  .portfolio__lead {
+    grid-area: 2 / 2;
+    justify-self: end;
+    width: calc(598 * var(--u));
+    margin-top: calc(170 * var(--u));
+    font-size: var(--fs-label);
+    line-height: 1.2;
+  }
+
+  .portfolio__list {
+    grid-area: 3 / 1 / 4 / -1;
+    gap: calc(56 * var(--u));
+    margin-top: calc(97 * var(--u));
+  }
+}
